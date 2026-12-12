@@ -52,24 +52,13 @@ Configured reminder windows are shown on matching upcoming renewals and trial-co
 
 Connect the public GitHub repository to Cloudflare Pages. Use production branch `main`, build command `npm run build`, and output directory `dist`. No environment variables are required. SPA navigation falls back to `index.html`.
 
+## Architecture
+
+- **Local Persistence (`Dexie` + `IndexedDB`):** All subscription records, price histories, and payment events are stored locally in the browser with no remote database.
+- **Validation (`Zod`):** Versioned JSON exports/imports are validated with relationship checks and a safety backup before replacement.
+- **Financial Precision:** Amounts are stored as integer minor units (paise/cents) to avoid floating-point rounding errors.
+- **Offline PWA (`vite-plugin-pwa`):** Caches the application shell for offline use after first load.
+
 ## License
 
 MIT.
-
-## Publish to GitHub
-
-The project owner can publish this checkout with GitHub CLI after authenticating as `koushik4475`:
-
-```bash
-bash scripts/publish.sh
-```
-
-The script refuses to overwrite an existing repository and verifies the resulting repository metadata.
-
-If you create the empty public repository yourself in GitHub first (leave README, license, and .gitignore unchecked), authenticate with `gh auth login` and run:
-
-```bash
-bash scripts/push-existing.sh
-```
-
-This checks that the target is public, refuses an unexpected `origin`, uses a normal non-force push, and verifies the repository afterwards.
